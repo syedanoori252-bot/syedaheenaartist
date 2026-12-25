@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-emerald-deep: #0E3B2E;
+  --color-emerald-rich: #154B3B;
+  --color-emerald-muted: #245E4C;
+  --color-emerald-ink: #1B2B25;
+
+  --color-gold-champagne: #C5A059;
+  --color-gold-soft: #DFC282;
+  --color-gold-dark: #9D7A36;
+
+  --color-ivory: #FBF8F1;
+  --color-cream: #F4EFE4;
+  --color-beige-soft: #EDE5D4;
+  --color-beige-border: #DFD3BC;
+  --color-ink-muted: #4D5E57;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-emerald-ink);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  h1, h2, h3, h4, .font-serif-display {
+    font-family: var(--font-display);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle traditional Indian jaali lattice backdrop pattern */
+.bg-jaali-subtle {
+  background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C5A059' stroke-width='0.6' stroke-opacity='0.16'%3E%3Cpath d='M36 0L72 36L36 72L0 36Z'/%3E%3Cpath d='M36 14L58 36L36 58L14 36Z'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3Ccircle cx='36' cy='0' r='3'/%3E%3Ccircle cx='36' cy='72' r='3'/%3E%3Ccircle cx='0' cy='36' r='3'/%3E%3Ccircle cx='72' cy='36' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.bg-jaali-dark {
+  background-image: url("data:image/svg+xml,%3Csvg width='84' height='84' viewBox='0 0 84 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23DFC282' stroke-width='0.65' stroke-opacity='0.12'%3E%3Cpath d='M42 0L84 42L42 84L0 42Z'/%3E%3Cpath d='M42 18L66 42L42 66L18 42Z'/%3E%3Ccircle cx='42' cy='42' r='9'/%3E%3Cpath d='M42 29Q47 36 55 42Q47 48 42 55Q37 48 29 42Q37 36 42 29Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes gentleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: gentleFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

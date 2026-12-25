@@ -1,0 +1,6 @@
+{
+  "name": "Noor Mehendi Studio",
+  "description": "Luxury bridal, Arabic, traditional Indian, and custom Mehendi artistry with seamless appointment booking and WhatsApp consultation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
